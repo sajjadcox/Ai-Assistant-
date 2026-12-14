@@ -45,7 +45,8 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
@@ -55,6 +56,14 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
+    }
+  }
+  packaging {
+    jniLibs {
+      // Compress native .so libraries inside the APK to dramatically reduce download size
+      useLegacyPackaging = true
+      // Drop obsolete 32-bit x86 emulator binaries; keeps arm64-v8a, armeabi-v7a, and x86_64
+      excludes += setOf("lib/x86/**")
     }
   }
   compileOptions {

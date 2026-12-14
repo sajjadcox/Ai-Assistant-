@@ -1,0 +1,6 @@
+{
+  "name": "ZARA",
+  "description": "ZARA — Personal bilingual Bengali and English AI assistant with offline GGUF inference, voice interaction, device control, web search, and AI image studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
